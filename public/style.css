@@ -1,0 +1,205 @@
+:root {
+    --bg: #0b0d12;
+    --bg-glow: #131722;
+    --card: #161a23;
+    --card-border: #232836;
+    --text: #e8ebf2;
+    --text-dim: #8b93a7;
+    --accent: #6c8cff;
+    --accent-hover: #5a7bff;
+    --success: #36d399;
+    --error: #f87272;
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", "Pretendard", system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(900px circle at 50% -10%, var(--bg-glow), transparent 60%),
+        var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.app {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.card {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.card__header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #9a6cff);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(108, 140, 255, 0.4);
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--text-dim);
+}
+
+.form {
+    width: 100%;
+}
+
+.input-wrap {
+    display: flex;
+    gap: 10px;
+}
+
+.input {
+    flex: 1;
+    height: 50px;
+    padding: 0 18px;
+    font-size: 15px;
+    color: var(--text);
+    background: #0f131b;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input::placeholder {
+    color: var(--text-dim);
+}
+
+.input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(108, 140, 255, 0.2);
+}
+
+.btn {
+    position: relative;
+    min-width: 120px;
+    height: 50px;
+    padding: 0 22px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.05s;
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.spinner {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+.btn.loading .btn__label {
+    visibility: hidden;
+}
+
+.btn.loading .spinner {
+    display: block;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.result {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #0f131b;
+    border: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.result.is-success { border-color: rgba(54, 211, 153, 0.4); }
+.result.is-error { border-color: rgba(248, 114, 114, 0.4); }
+.result.is-success .result__text { color: var(--success); }
+.result.is-error .result__text { color: var(--error); }
+
+.result__link {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.result__link:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+@media (max-width: 520px) {
+    .card { padding: 28px 20px; }
+    .input-wrap { flex-direction: column; }
+    .btn { width: 100%; }
+}
